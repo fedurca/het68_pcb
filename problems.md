@@ -1,29 +1,31 @@
 # Otevřené body před výrobou
 
-Stav k tagu **v7.4.2** (26. listopadu 2026, 21:30 SEČ). Měď satelitu v tom tagu má 0 zkratů, 0 mezer a 0 otevřených párů. Core a silové desky se od v7.3.0 nezměnily a jejich DRC je stejně čistá. Tohle jsou body, které je pořád potřeba vyřešit před zadáním do výroby, plus návrhy na testovatelnost a odolnost proti rušení.
+Stav k tagu **v7.5.0** (23. prosince 2026). DRC všech pěti desek je 0 chyb a 0 otevřených párů. ERC schémat je 0 chyb. Gerber zipy v [`kicad/jlc/`](kicad/jlc/) jsou z téže mědi. Tohle jsou body, které před objednávkou pořád zůstávají.
 
 ## Než se zadá zakázka
 
-Gerber satelitu v [kicad/jlc/het68-sat-gerber.zip](kicad/jlc/het68-sat-gerber.zip) je z 20:18 SEČ, tedy ze stavu před dotažením spojů ve v7.4.2. Ten zip se nesmí objednat. Nový gerber se musí vygenerovat z desky v tagu v7.4.2. Zipy Core a tří silových desek sedí na svou měď.
+Ve formuláři nechat flying probe a u osmi vrstev i čtyřbodový Kelvin test. Ten ověří, že síť vede, ne že mikrofon nebo LVDS funguje. Rozměry: Core 118 × 142 mm, satelit 50 × 50 mm, silové desky 140 × 77 mm. Všechny jsou 8 vrstev, ENIG.
 
-Ve formuláři nechat flying probe a u osmi vrstev i čtyřbodový Kelvin test. Ten ověří, že síť vede, ne že mikrofon nebo LVDS funguje.
+SK6812 na satelitu je na 3,3 V. Katalog chce 3,7–5,5 V, takže řetěz se nemusí rozsvítit ani když je měď v pořádku. Na desce jiné napájení LED není.
 
-SK6812 na satelitu je pořád na 3,3 V. Katalog chce 3,7–5,5 V, takže řetěz se nemusí rozsvítit ani když je měď v pořádku. Na desce jiné napájení LED není.
+DRC nechává varování, ne chyby: překrytý potisk, visící stopy a prokovy, úzké měděné třísky. Na satelitu je navíc text na zadní straně bez zrcadlení.
+
+## Co kabel mezi Core a silovou deskou neveze
+
+RJ45 nese jen 5 V, GND a I2C. Piny RP2350B `ADC_I`, `ADC_ROGO`, `ADC_PT1000`, `ADC_HARVEST`, `PG_5V` a `BURDEN_EN` na Core nemají protějšek na kabelu. `I2C0_ALERT` končí na silové desce u INA3221. Proud a harvest se dají číst z INA3221 po I2C. Teplota PT1000 a power-good 5 V se po tomto kabelu na Core nedostanou. `+3V3_RF` zůstává na silové desce; na Core z něj zbývá jen land stampu DNP.
+
+Délky LVDS párů, `WAKE_DSP`, `QSPI_SS` a dat LED na Core nejsou srovnané. Spoj je uzavřený, časování páru ne.
 
 ## Testovatelnost
 
-Na žádné desce není testovací ploška ani fiducial. Jediný přístup k satelitu je RJ45 a hřebínky schované pod konektorem. Sonda se tam po osazení nedostane.
+Core nemá žádnou testovací plošku. Satelit má plošku na 27 z 38 sítí, silové desky na každé síti. Na Core se sonda po osazení k napájení, SWD a I2C bez plošky dostane jen na pady součástek.
 
-Na zadní stranu, k volné hraně, patří malé plošky s GND hned vedle: `+1V8`, `+3V3`, `SCK`, `WS`, `SD` na straně mikrofonu a `LED_DIN` u první diody. Tři fiducialy na každé straně (dva v rozích, jeden mimo úhlopříčku) chce osazovací stroj při oboustranném osazení. Na hedvábí u `JP_SCK`, `JP_WS` a `JP_SD` stačí písmena D / 3 / 1 u tří řádků, ať se propojka nasadí bez návodu.
-
-Oživení jednoho kusu pak jde bez úpravy firmware: 3,3 V a 1,8 V na nových ploškách, hodiny na `SCK`, jeden tón do mikrofonu a průchod řetězu LED. Propojka jen v diferenciálním režimu. Dva řádky naráz spojí výstup přijímače s kabelem.
+Fiducialy pro osazovací stroj na deskách nejsou. Satelit se osazuje z obou stran, takže tři fiducialy na každé straně pořád chybí.
 
 ## Odolnost proti rušení
 
-Satelit má 30 zemních prokovů a z nich jen 2 leží do 4 mm od hrany. Core má zem prošitou po obvodu po 1,5 mm. Stejný věnec na satelitu, plus prstenec kolem otvoru mikrofonu a kolem stínění RJ45, je největší změna, která se do dnešní skladby vejde. Rozteč do 5 mm zavře štěrbinu, kterou teď zemní plochy na L2, L5 a L7 nemají po obvodu spojenou.
+Výroba by měla jezdit jen v diferenciálním režimu. Jednostranná 3,3 V a přímých 1,8 V vrací proud po stínění a po vnější mědi. LVDS, společné tlumivky, TVS a ferit 600 Ω na 3,3 V na deskách jsou.
 
-Výroba by měla jezdit jen v diferenciálním režimu. Jednostranná 3,3 V a přímých 1,8 V vrací proud po stínění a po vnější mědi. LVDS, společné tlumivky, TVS a ferit 600 Ω na 3,3 V už na desce jsou a pro kabel mezi Core a satelitem stačí.
+Data LED na satelitu jedou bez sériového odporu u `DIN` první diody. Odpor 22–33 Ω a zemní prokov vedle té stopy omezí vyzáření víc než další vrstva.
 
-Data LED jedou po F.Cu bez sériového odporu. Hrana SK6812 je krátká a řetěz vede kolem mikrofonu. Odpor 22–33 Ω u `DIN` první diody a zemní prokov vedle té stopy omezí vyzáření víc než další vrstva.
-
-Delší spoje z v7.4.2 jsou na SIG_L6 mezi dvěma zememi. Část starších stop ale zůstala na F.Cu a B.Cu a prořezává vnější zemní plochu. Před opakovanou sérií ty souběhy smazat, ať vnější měď zůstane souvislá. Impedanci 100 Ω u JLC neobjednávat na první sérii satelitu: na 52 mm rozhoduje kabel, ne stopa. Na Core, kde LVDS běží přes 160 mm, už kontrola geometrie páru proti skutečné osmivrstvé skladbě JLC smysl má.
+Impedanci 100 Ω u JLC na první sérii neobjednávat. Na Core, kde LVDS běží přes zmenšenou desku 118 × 142 mm, má smysl až kontrola geometrie páru proti skutečné osmivrstvé skladbě JLC, a to až budou délky srovnané.

@@ -2,7 +2,21 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
-Tento soubor drží řadu **4.x** až **7.4.3**. Starší tagy `v1.1.1` … `v3.0.0` zůstávají v gitu.
+Tento soubor drží řadu **4.x** až **7.5.0**. Starší tagy `v1.1.1` … `v3.0.0` zůstávají v gitu.
+
+## [7.5.0] — 2026-12-23
+
+### Changed
+
+- Core je 118 × 142 mm. Tři RJ45 satelitů jsou na horní hraně, tři na dolní, a sedmý RJ45 `J_PWR` spojuje Core se silovou deskou. Kabel veze pin 1 `+5V_ALWAYS`, pin 2 GND, pin 3 `I2C0_SCL`, pin 4 `I2C0_SDA`, piny 5–8 a stínění GND.
+- Silové desky NN, VN a VVN jsou 8 vrstev, 140 × 77 mm, každá s jedním RJ45 `J_CORE`. Pod GND_L5 jsou zemní plochy GND_L6 a GND_L7. Satelit je čtverec 50 × 50 mm.
+- Testovací plošky: silové desky mají plošku na každé síti (NN a VN 34, VVN 35), satelit na 27 z 38 sítí. Core testovací plošky nemá.
+- DRC všech pěti desek je 0 chyb a 0 otevřených párů. ERC všech pěti schémat je 0 chyb. Náhledy: [`docs/img/v750/`](docs/img/v750/).
+
+### Known
+
+- Délky diferenciálních párů a hodin nejsou srovnané. DRC nechává varování potisku, visících stop a prokovů a měděných třísek.
+- Analogové sense, `PG_5V`, `BURDEN_EN` a `I2C0_ALERT` kabelem RJ45 nejdou. Core je čte jen tehdy, když firmware vezme hodnoty z INA3221 po I2C. SK6812 na satelitu je pořád na 3,3 V.
 
 ## [7.4.3] — 2026-11-28
 

@@ -1,6 +1,6 @@
 # Satelit — propojky, osazení a kontrola v7.4.2
 
-Deska je čtverec 52 × 52 mm, 8 vrstev. Mikrofon T5848 je ve středu, kruh 8× SK6812 je na venkovní straně. Svislý RJ45, T5848 a všechny propojky jsou na zadní straně. Sever desky je hrana u RJ45.
+Deska je čtverec 50 × 50 mm, 8 vrstev. Mikrofon T5848 je ve středu, kruh 8× SK6812 je na venkovní straně. Svislý RJ45, T5848 a všechny propojky jsou na zadní straně. Sever desky je hrana u RJ45.
 
 Na každém hřebínku 2×3 je v jednu chvíli **jen jedna** vodorovná propojka. Dva řádky naráz spojí výstup přijímače s kabelem.
 
@@ -71,7 +71,7 @@ Stroj osadí zbytek z obou stran. Rozpis LCSC je v [kicad/jlc/OSAZENI.md](../kic
 
 ## Vyrobitelnost, funkce, indukce a rušení
 
-Rozměr 52 × 52 mm, 8 vrstev, ENIG, prokov 0,60/0,20 mm a tloušťka 1,6 mm jsou v běžné nabídce JLC. Otvor mikrofonu je nepokovený 0,8 mm. Oboustranné osazení je v nastavení zakázky.
+Rozměr 50 × 50 mm, 8 vrstev, ENIG, prokov 0,60/0,20 mm a tloušťka 1,6 mm jsou v běžné nabídce JLC. Otvor mikrofonu je nepokovený 0,8 mm. Oboustranné osazení je v nastavení zakázky.
 
 Měď v7.4.2 je dotažená. DRC satelitu je 0 zkratů, 0 mezer a 0 otevřených párů. Delší spoje jdou po SIG_L6 mezi dvěma zemními plochami. Core a silové desky se tímto krokem neměnily.
 
