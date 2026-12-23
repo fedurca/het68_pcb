@@ -1,62 +1,42 @@
-# Interconnect Core ↔ silová deska (v4)
+# Interconnect Core ↔ silová deska (v7.5.0)
 
-Stíněný konektor **2×10**, rozteč 2,54 mm (`J_PWR` na Core, `J_CORE` na silové desce). Same pinout u NN, VN i VVN. Neosazené funkce na daném SKU jsou NC na silové straně, na Core pad zůstane.
+Jeden stíněný RJ45 (`J_PWR` na Core, `J_CORE` na silové desce). Stejný pinout u NN, VN i VVN. Kabel vede jen I2C a jeden pár 5 V. Analogové sense, `PG_5V`, `BURDEN_EN` a `I2C0_ALERT` na kabelu nejsou: na silové desce končí na testovací plošce, na Core zůstávají jen piny MCU.
 
-Mechanika: stíněný kryt na košili, `SHIELD` na pin 18. Kabely u 110 kV **neopustí** sféru.
+Mechanika: zástrčka RJ45, stínění na GND. Kabely u 110 kV **neopustí** sféru.
 
-Napájení rádia (`+5V_ALWAYS`, `+3V3_RF`) žije, i když je DSP vypnutý.
+Napájení `+5V_ALWAYS` žije, i když je DSP vypnutý. `+3V3_DIG` a `+1V8_AUDIO` si Core vyrábí sám z `+5V_ALWAYS`, enable je `WAKE_DSP`.
 
-## Pinout (PinHeader 2×10, KiCad číslování)
-
-```
- 1  2
- 3  4
- 5  6
- 7  8
- 9 10
-11 12
-13 14
-15 16
-17 18
-19 20
-```
+## Pinout (T568B)
 
 | Pin | Net | Směr | Poznámka |
 |---:|---|---|---|
-| 1 | `+5V_ALWAYS` | PWR → Core | USB-C lab **nebo** boost z LTO; Heltec 5V; VSYS Core |
+| 1 | `+5V_ALWAYS` | PWR → Core | boost z článku, nebo USB-C na silové desce |
 | 2 | `GND` | — | |
-| 3 | `+5V_ALWAYS` | PWR → Core | druhý silový pin |
-| 4 | `GND` | — | |
-| 5 | `+3V3_RF` | PWR → Core | LDO na silové desce, vždyživý (stamp později) |
+| 3 | `I2C0_SCL` | bidir | INA3221 na silové desce; pull-up na Core `+3V3_DIG` |
+| 4 | `I2C0_SDA` | bidir | totéž |
+| 5 | `GND` | — | |
 | 6 | `GND` | — | |
-| 7 | `I2C0_SDA` | bidir | PAC/INA na silové; pull-up 4,7 kΩ na Core `+3V3_DIG` |
-| 8 | `I2C0_SCL` | bidir | totéž |
-| 9 | `ADC_I` | PWR → Core | burden / CT sense, GP26 |
-| 10 | `ADC_ROGO` | PWR → Core | výstup integrátoru; **NC na NN/VN** |
-| 11 | `ADC_HARVEST` | PWR → Core | usměrněný sekundár / MPPT sense, GP29 |
-| 12 | `ADC_PT1000` | PWR → Core | napěťový dělič PT1000, GP28 |
-| 13 | `BURDEN_EN` | Core → PWR | GP31; **NC na VVN**. 1 = přesný burden, nabíječ pryč |
-| 14 | `PG_5V` | PWR → Core | power-good 5 V, GP36 |
-| 15 | `PT1000_RTN` | — | druhý vodič PT1000 (2vodič; 4vodič později na 15+16) |
-| 16 | `EN_RF` | Core → PWR | rezerva; default pull-up na silové (LDO vždy on) |
-| 17 | `I2C0_ALERT` | PWR → Core | INA/PAC ALERT, volitelné |
-| 18 | `SHIELD` | — | košile konektoru, na GND u Core |
-| 19 | `GND` | — | |
-| 20 | `GND` | — | |
+| 7 | `GND` | — | |
+| 8 | `GND` | — | |
+| SH | `GND` | — | košile konektoru |
+
+Proud, harvest a teplotu čte INA3221 na silové desce. Core se k ní dostane po I2C, až `+3V3_DIG` žije. ADC piny RP2350B (`ADC_I`, `ADC_ROGO`, `ADC_PT1000`, `ADC_HARVEST`) a `PG_5V` / `BURDEN_EN` kabelem neprocházejí.
 
 ## Domény
 
 | Net | Kdy žije | Kdo ho vyrábí |
 |---|---|---|
-| `+5V_ALWAYS` | vždy (USB, LTO, harvest) | silová deska; Core USB-C diodou OR |
-| `+3V3_RF` | vždy | LDO na silové z `+5V_ALWAYS` |
+| `+5V_ALWAYS` | vždy (USB, článek, harvest) | silová deska; Core USB-C diodou OR |
+| `+3V3_RF` | vždy, na silové desce | LDO na silové z `+5V_ALWAYS`; na Core jen land `J_STAMP` DNP a `R_ENRF` |
 | `+3V3_DIG` | jen když Heltec drží `WAKE_DSP` | LDO na Core |
 | `+1V8_AUDIO` | totéž co DIG | LDO na Core, EN z `WAKE_DSP` |
-| I²C0 | jen když DIG žije | pull-up na DIG — PM se čte po probuzení |
+| I²C0 | jen když DIG žije | pull-up na DIG — INA se čte po probuzení |
+
+Heltec na `J_MESH` bere 5 V, ne `+3V3_RF`.
 
 ## PT1000
 
-Svorka na vodiči (mechanika pouzdra, ne na měď fáze). 2vodič: pin 12 a 15. Dělič 1 kΩ z `+3V3_DIG` na Core; když DSP spí, ADC je pryč — teplota vodiče se čte po WAKE.
+Svorka je na silové desce (`J_RTD`). Druhý vodič je `PT1000_RTN`. Na Core je dělič `R_PT` 1 kΩ z `+3V3_DIG` a můstek `R_PT2`, ale kabel RJ45 ten signál nenese. Teplotu vodiče tedy z pinu ADC na Core po tomto kabelu nepřečteš.
 
 ## Zkrat a crowbar
 

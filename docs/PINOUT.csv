@@ -3,8 +3,8 @@ mesh_uart_tx,GP0,out,UART_TX,J_MESH pin 3; Heltec GPIO5 RX; 22 ohm; MeshCore com
 mesh_uart_rx,GP1,in,UART_RX,J_MESH pin 4; Heltec GPIO6 TX; 22 ohm
 env_sda,GP2,i2c,I2C1_SDA,DPS310 0x77; SHT40 0x44
 env_scl,GP3,i2c,I2C1_SCL,pressure + temperature + humidity
-pm_sda,GP4,i2c,I2C0_SDA,via J_PWR to power board INA/PAC
-pm_scl,GP5,i2c,I2C0_SCL,
+pm_sda,GP4,i2c,I2C0_SDA,J_PWR RJ45 pin 4 to power board INA3221
+pm_scl,GP5,i2c,I2C0_SCL,J_PWR RJ45 pin 3
 piezo_a,GP6,out,PIEZO_IN1,DRV8837 IN1; 4x PS1240 parallel
 piezo_b,GP7,out,PIEZO_IN2,DRV8837 IN2
 i2s_ws,GP8,out,I2S_WS,shared; 33 ohm then LVDS047 to six RJ45
@@ -25,17 +25,17 @@ dsp_awake,GP22,out,DSP_AWAKE,J_MESH pin 6; Heltec GPIO4
 adxl_sck,GP23,out,SPI0_SCK,ADXL355 1.8 V
 adxl_mosi,GP24,out,SPI0_MOSI,ADXL355
 adxl_miso,GP25,in,SPI0_MISO,ADXL355
-adc_i,GP26,analog,ADC_I,J_PWR pin 9; CT burden
-adc_rogo,GP27,analog,ADC_ROGO,J_PWR pin 10; VVN integrator; NC on NN/VN
-adc_pt1000,GP28,analog,ADC_PT1000,J_PWR pin 12
-adc_harvest,GP29,analog,ADC_HARVEST,J_PWR pin 11
+adc_i,GP26,analog,ADC_I,MCU pin only; power RJ45 does not carry CT sense
+adc_rogo,GP27,analog,ADC_ROGO,MCU pin only; power RJ45 does not carry Rogowski
+adc_pt1000,GP28,analog,ADC_PT1000,local divider on Core; PT1000 itself stays on the power board
+adc_harvest,GP29,analog,ADC_HARVEST,MCU pin only; power RJ45 does not carry harvest
 adxl_cs,GP30,out,SPI0_CS,ADXL355
-burden_en,GP31,out,BURDEN_EN,J_PWR pin 13; NN/VN multiplex; NC on VVN
+burden_en,GP31,out,BURDEN_EN,MCU pin only; power RJ45 does not carry burden enable
 psram_ce,GP32,out,PSRAM_CE,APS6404L
 psram_so,GP33,in,PSRAM_SO,APS6404L
 psram_si,GP34,out,PSRAM_SI,APS6404L
 psram_sclk,GP35,out,PSRAM_SCLK,APS6404L
-pg_5v,GP36,in,PG_5V,J_PWR pin 14
+pg_5v,GP36,in,PG_5V,MCU pin only; power RJ45 does not carry power-good
 status_led,GP37,out,STATUS_DIN,one SK6812 on Core; +3V3_DIG; DOUT NC
 user_btn,GP38,in,BTN_USER,active low; 10k to +3V3_DIG; SW_USR to GND
 reset_btn,,,RUN,SW_RST to GND; 10k R_RUN already on RUN
