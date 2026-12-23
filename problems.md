@@ -26,4 +26,4 @@ Výroba by měla jezdit jen v diferenciálním režimu. Jednostranná 3,3 V a p�
 
 Data LED jedou po F.Cu bez sériového odporu. Hrana SK6812 je krátká a řetěz vede kolem mikrofonu. Odpor 22–33 Ω u `DIN` první diody a zemní prokov vedle té stopy omezí vyzáření víc než další vrstva.
 
-Delší spoje z v7.4.2 jsou na SIG_L6 mezi dvěma zememi. Část starších stop ale zůstala na F.Cu a B.Cu a prořezává vnější zemní plochu. Před opakovanou sérií ty souběhy smazat, ať vnější měď zůstane souvislá. Impedanci 100 Ω u JLC neobjednávat na první sérii satelitu: na 52 mm rozhoduje kabel, ne stopa. Na Core, kde LVDS běží přes 160 mm, už kontrola geometrie páru proti skutečné osmivrstvé skladbě JLC smysl má.
+Delší spoje z v7.4.2 jsou na SIG_L6 mezi dvěma zememi. Část starších stop ale zůstala na F.Cu a B.Cu a prořezává vnější zemní plochu. Před opakovanou sérií ty souběhy smazat, ať vnější měď zůstane souvislá. Impedanci 100 Ω u JLC neobjednávat na první sérii satelitu: na 50 mm rozhoduje kabel, ne stopa. Na Core, kde LVDS běží přes 160 mm, už kontrola geometrie páru proti skutečné osmivrstvé skladbě JLC smysl má.

@@ -7,10 +7,10 @@ v4 kreslí **Core 8L**, tři silové SKU a satelit LVDS.
 | Projekt | Deska | Vrstvy | Obrys |
 |---|---|---|---|
 | [het68-core](het68-core/het68-core.kicad_pro) | RP2350B + J_MESH Heltec V3 + 6× RJ45 LVDS | 8 Faraday | 160 × 100 mm |
-| [het68-sat](het68-sat/het68-sat.kicad_pro) | satelit 8L LVDS + T5848 + 8× SK6812 | 8, ENIG | 52 × 52 mm |
-| [het68-pwr-nn](het68-pwr-nn/het68-pwr-nn.kicad_pro) | silová NN, multiplex CT | 6, vnější 2 oz pokud kalkulace umí | 140 × 80 mm |
-| [het68-pwr-vn](het68-pwr-vn/het68-pwr-vn.kicad_pro) | silová VN, 15KP | 6, stejně jako NN | 140 × 80 mm |
-| [het68-pwr-vvn](het68-pwr-vvn/het68-pwr-vvn.kicad_pro) | silová VVN, Rogowski | 6, stejně jako NN | 140 × 80 mm |
+| [het68-sat](het68-sat/het68-sat.kicad_pro) | satelit 8L LVDS + T5848 + 8× SK6812 | 8, ENIG | 50 × 50 mm |
+| [het68-pwr-nn](het68-pwr-nn/het68-pwr-nn.kicad_pro) | silová NN, multiplex CT | 8, vnější 2 oz pokud kalkulace umí | 140 × 77 mm |
+| [het68-pwr-vn](het68-pwr-vn/het68-pwr-vn.kicad_pro) | silová VN, 15KP | 8, stejně jako NN | 140 × 77 mm |
+| [het68-pwr-vvn](het68-pwr-vvn/het68-pwr-vvn.kicad_pro) | silová VVN, Rogowski | 8, stejně jako NN | 140 × 77 mm |
 
 Generátor: `kicad/tools/gen_v4.py` (Python z KiCadu). 6L stackup: `kicad/tools/route6.py`. Kusovník sady: [`BOM_KIT.csv`](BOM_KIT.csv).
 
@@ -30,10 +30,10 @@ Jen sekundár CT/Rogowski. GDT, TVS, LC, THT burden 100 Ω, crowbar ~25 V, USB-C
 
 ## Satelit
 
-Deska je čtverec 52 × 52 mm, 8 vrstev. RJ45 stojí ze zadní strany, osa zástrčky je kolmá k desce, tělo je hned u mikrofonu. Režim linky volí jedna vodorovná propojka na 2×3. Pin 1 je severovýchodní. Severní řádek je diferenciální LVDS, prostřední je 3,3 V přes `TXS0104E`, jižní je 1,8 V přímo na T5848. Tabulka a postup osazení jsou v [docs/SATELIT.md](../docs/SATELIT.md). T5848 zůstává na 1,62–1,98 V. Stínění RJ45 je na GND. DRC satelitu je 0 zkratů, 0 mezer a 0 otevřených párů. Náhled s tělem mikrofonu je v [`docs/img/v742/`](../docs/img/v742/). ENIG, ≥ 0603.
+Deska je čtverec 50 × 50 mm, 8 vrstev. RJ45 stojí ze zadní strany, osa zástrčky je kolmá k desce, tělo je hned u mikrofonu. Režim linky volí jedna vodorovná propojka na 2×3. Pin 1 je severovýchodní. Severní řádek je diferenciální LVDS, prostřední je 3,3 V přes `TXS0104E`, jižní je 1,8 V přímo na T5848. Tabulka a postup osazení jsou v [docs/SATELIT.md](../docs/SATELIT.md). T5848 zůstává na 1,62–1,98 V. Stínění RJ45 je na GND. DRC satelitu je 0 zkratů, 0 mezer a 0 otevřených párů. Náhled s tělem mikrofonu je v [`docs/img/v742/`](../docs/img/v742/). ENIG, ≥ 0603.
 
 ## Výroba
 
-Gerbery z `kicad-cli pcb export gerbers` (ne `WriteDRCReport`). Core je 8L ENIG, satelit 8L ENIG, silová deska 6L.
+Gerbery z `kicad-cli pcb export gerbers` (ne `WriteDRCReport`). Core, satelit i silová deska jsou 8L ENIG. Testovací plošky jsou na mědi pro oživování.
 
 v4.1.0: schémata elektricky uzavřená, BoM sady, 3D náhledy. Spoje 6L jsou v4.2.0.

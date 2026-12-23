@@ -3,9 +3,9 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "10.0.8-10.0.8~ubuntu24.04.1"
+      "Version": "10.0.7-10.0.7~ubuntu24.04.1"
     },
-    "CreationDate": "2026-11-26T16:45:34+00:00"
+    "CreationDate": "2026-12-23T13:47:27+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -15,9 +15,9 @@
     },
     "Size": {
       "X": 140.1,
-      "Y": 80.1
+      "Y": 77.1
     },
-    "LayerNumber": 6,
+    "LayerNumber": 8,
     "BoardThickness": 1.6,
     "Finish": "None"
   },
@@ -68,8 +68,28 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "het68-pwr-vvn-GND_L6.g5",
+      "FileFunction": "Copper,L6,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-GND_L7.g6",
+      "FileFunction": "Copper,L7,Inr",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "het68-pwr-vvn-B_Cu.gbl",
-      "FileFunction": "Copper,L6,Bot",
+      "FileFunction": "Copper,L8,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-F_Adhesive.gta",
+      "FileFunction": "Glue,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-B_Adhesive.gba",
+      "FileFunction": "Glue,Bot",
       "FilePolarity": "Positive"
     },
     {
@@ -103,8 +123,58 @@
       "FilePolarity": "Negative"
     },
     {
+      "Path": "het68-pwr-vvn-User_Drawings.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_Comments.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_Eco1.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_Eco2.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "het68-pwr-vvn-Edge_Cuts.gm1",
       "FileFunction": "Profile",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-F_Fab.gbr",
+      "FileFunction": "AssemblyDrawing,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-B_Fab.gbr",
+      "FileFunction": "AssemblyDrawing,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_1.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_2.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_3.gbr",
+      "FileFunction": "Other,User",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "het68-pwr-vvn-User_4.gbr",
+      "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     }
   ],
@@ -129,7 +199,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.274,
+      "Thickness": 0.1857,
       "Material": "FR4",
       "Name": "F.Cu/GND_L2",
       "Notes": "Type: dielectric layer 1 (from F.Cu to GND_L2)"
@@ -141,7 +211,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.274,
+      "Thickness": 0.1857,
       "Material": "FR4",
       "Name": "GND_L2/SIG_L3",
       "Notes": "Type: dielectric layer 2 (from GND_L2 to SIG_L3)"
@@ -153,7 +223,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.274,
+      "Thickness": 0.1857,
       "Material": "FR4",
       "Name": "SIG_L3/SIG_L4",
       "Notes": "Type: dielectric layer 3 (from SIG_L3 to SIG_L4)"
@@ -165,7 +235,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.274,
+      "Thickness": 0.1857,
       "Material": "FR4",
       "Name": "SIG_L4/GND_L5",
       "Notes": "Type: dielectric layer 4 (from SIG_L4 to GND_L5)"
@@ -177,10 +247,34 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.274,
+      "Thickness": 0.1857,
       "Material": "FR4",
-      "Name": "GND_L5/B.Cu",
-      "Notes": "Type: dielectric layer 5 (from GND_L5 to B.Cu)"
+      "Name": "GND_L5/GND_L6",
+      "Notes": "Type: dielectric layer 5 (from GND_L5 to GND_L6)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "GND_L6"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1857,
+      "Material": "FR4",
+      "Name": "GND_L6/GND_L7",
+      "Notes": "Type: dielectric layer 6 (from GND_L6 to GND_L7)"
+    },
+    {
+      "Type": "Copper",
+      "Thickness": 0.035,
+      "Name": "GND_L7"
+    },
+    {
+      "Type": "Dielectric",
+      "Thickness": 0.1857,
+      "Material": "FR4",
+      "Name": "GND_L7/B.Cu",
+      "Notes": "Type: dielectric layer 7 (from GND_L7 to B.Cu)"
     },
     {
       "Type": "Copper",

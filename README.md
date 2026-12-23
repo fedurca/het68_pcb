@@ -16,7 +16,7 @@ v4 je sada **Core 8L + vyměnitelná silová deska + šest satelitů**. Na měď
 
 **Silová deska** má tři SKU se stejným interconnectem 2×10: NN (multiplex CT), VN (silnější GDT/TVS), VVN (harvest CT + Rogowski). Společný front-end je jen sekundár: GDT, TVS, LC, burden, crowbar, MPPT, článek 21700 (LiFePO4/LTO), 5 V a vždyživý `+3V3_RF`.
 
-**Satelit** je šest čtverců 52 × 52 mm, 8L. Mikrofon je uprostřed, kolem něj kruh **8× SK6812**. Svislý RJ45 a konfigurační propojky jsou na zadní straně co nejblíž středu. Režim linky volí propojka: diferenciální LVDS, jednostranných 3,3 V, nebo 1,8 V přímo na T5848. Význam propojek a postup osazení: [docs/SATELIT.md](docs/SATELIT.md). Mapa [`docs/PINOUT_SAT_v4.csv`](docs/PINOUT_SAT_v4.csv).
+**Satelit** je šest čtverců 50 × 50 mm, 8L. Mikrofon je uprostřed, kolem něj kruh **8× SK6812**. Svislý RJ45 a konfigurační propojky jsou na zadní straně co nejblíž středu. Režim linky volí propojka: diferenciální LVDS, jednostranných 3,3 V, nebo 1,8 V přímo na T5848. Význam propojek a postup osazení: [docs/SATELIT.md](docs/SATELIT.md). Mapa [`docs/PINOUT_SAT_v4.csv`](docs/PINOUT_SAT_v4.csv).
 
 ## Prototyp
 
@@ -45,14 +45,14 @@ Na měď nejde 230 V / 22 kV / 110 kV. Gerbery z `kicad-cli` v `kicad/*/fab/`. T
 | Deska | Rozměr | ERC error | DRC | Objednat? |
 |---|---|---|---|---|
 | Core | 160 × 100 mm, 8L Faraday, ENIG | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; stroj osadí 111 součástek, dva LVDS přijímače ručně |
-| Satelit | 52 × 52 mm, 8L, ven jen LED | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano |
-| Silová NN/VN/VVN | 140 × 80 mm, 6L, vnější měď 2 oz pokud kalkulace umí | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; stroj osadí 49 / 50 / 48 součástek z horní strany |
+| Satelit | 50 × 50 mm, 8L, ven jen LED | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; testovací plošky na 27 z 38 sítí |
+| Silová NN/VN/VVN | 140 × 77 mm, 8L, vnější měď 2 oz pokud kalkulace umí | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; stroj osadí 49 / 50 / 48 součástek z horní strany; každá síť má testovací plošku |
 
-Schémata jsou elektricky uzavřená (ERC 0 chyb). Core je 8vrstvá: mezi GND_L5 a GND_L7 je SIG_L6 pro páry LVDS. Prokov je 0,30/0,15 mm. Satelit je čtverec 52 mm, 8 vrstev, prokov 0,60/0,20 mm. Mikrofon je ve středu, RJ45 a režimové propojky jsou na zadní straně hned u něj. Signálové sítě jsou spojené, delší spoje jdou po SIG_L6. Silové desky jsou 6vrstvé: F.Cu / GND_L2 / SIG_L3 / SIG_L4 / GND_L5 / B.Cu. Silové stopy jsou na vnější mědi, I2C a sense na vnitřní vrstvě. Stitch prokov je 1,00/0,50 mm, únik z jemného rastru 0,80/0,40 mm.
+Schémata jsou elektricky uzavřená (ERC 0 chyb). Core je 8vrstvá: mezi GND_L5 a GND_L7 je SIG_L6 pro páry LVDS. Prokov je 0,30/0,15 mm. Satelit je čtverec 50 mm, 8 vrstev, prokov 0,60/0,20 mm. Mikrofon je ve středu, RJ45 a režimové propojky jsou na zadní straně hned u něj. Signálové sítě jsou spojené, delší spoje jdou po SIG_L6. Silové desky jsou 8vrstvé: ke stávající skladbě přibyly zemní plochy GND_L6 a GND_L7. Silové stopy jsou na vnější mědi, I2C a sense na vnitřní vrstvě. Stitch prokov je 1,00/0,50 mm, únik z jemného rastru 0,80/0,40 mm. Každá deska má testovací plošky pro oživování.
 
 ## VF / EMC (silné rušení)
 
-- Core je 8L Faraday: L2, L5 a L7 jsou souvislá GND, L4 je plocha `+3V3_DIG` a nese i několik signálů, které mezi prokovy QFN jinde neprošly. L6 je signál mezi dvěma zeměmi. Zem je prošitá po obvodu s roztečí 1,5 mm. Satelit je 8L se stejným principem: SIG_L6 leží mezi GND_L5 a GND_L7. Silová deska je 6L, sense a I2C jdou mezi GND_L2 a GND_L5.
+- Core je 8L Faraday: L2, L5 a L7 jsou souvislá GND, L4 je plocha `+3V3_DIG` a nese i několik signálů, které mezi prokovy QFN jinde neprošly. L6 je signál mezi dvěma zeměmi. Zem je prošitá po obvodu s roztečí 1,5 mm. Satelit je 8L se stejným principem: SIG_L6 leží mezi GND_L5 a GND_L7. Silová deska je 8L: pod GND_L5 jsou další dvě zemní plochy. Sense a I2C jdou mezi GND_L2 a GND_L5.
 - Diferenciální režim vozí I²S po LVDS (T568B páry). Propojka na satelitu umí i jednostranných 3,3 V a 1,8 V. Stínění je na GND na Core i na satelitu.
 - CMC na SCK, WS i SD na obou koncích; nízko-kapacitní TVS napříč párem; 100 Ω u přijímače (SN65LVDS2 / SN65LVDS32 nemají vnitřní zakončení).
 - Ferit 600 Ω na 3V3 každého jacku a na satelitu za PPTC.

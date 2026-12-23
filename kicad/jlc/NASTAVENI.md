@@ -47,13 +47,13 @@ L4 je jedna plocha `+3V3_DIG` pod procesorem. `+5V_ALWAYS` a `+1V8_AUDIO` jsou s
 
 ## Satelit — `het68-sat-gerber.zip`
 
-52 × 52 mm, 8 vrstev. Počet kusů: 6. Měď, povrch a tloušťka jako Core. Prokov satelitu zůstává 0,60/0,20 mm a via covering se bere z tabulky satelitu, ne z prokovu Core.
+50 × 50 mm, 8 vrstev. Počet kusů: 6. Měď, povrch a tloušťka jako Core. Prokov satelitu zůstává 0,60/0,20 mm a via covering se bere z tabulky satelitu, ne z prokovu Core.
 
 Skladba je F.Cu / GND_L2 / SIG_L3 / PWR_L4 / GND_L5 / SIG_L6 / GND_L7 / B.Cu. SIG_L6 je signál mezi dvěma zemními plochami.
 
 | Pole | Hodnota |
 |---|---|
-| Dimensions | 52 × 52 mm |
+| Dimensions | 50 × 50 mm |
 | PCB Qty | 6 |
 | Layers | 8 |
 | Material Type | FR4 TG155 |
@@ -79,15 +79,15 @@ Venkovní strana (Top) má 8× SK6812. Svislý RJ45, hřebínky propojek a T5848
 
 Tři samostatné zakázky: `het68-pwr-nn-gerber.zip`, `het68-pwr-vn-gerber.zip`, `het68-pwr-vvn-gerber.zip`.
 
-140 × 80 mm, 6 vrstev. Každé SKU je vlastní kalkulace, ne společně s Core.
+140 × 77 mm, 8 vrstev. Každé SKU je vlastní kalkulace, ne společně s Core.
 
-Skladba je F.Cu / GND_L2 / SIG_L3 / SIG_L4 / GND_L5 / B.Cu. Silové stopy zůstávají na vnější mědi. Vnitřní vrstvy vedou I2C, sense a řízení mezi zemními plochami.
+Skladba je F.Cu / GND_L2 / SIG_L3 / SIG_L4 / GND_L5 / GND_L6 / GND_L7 / B.Cu. Silové stopy zůstávají na vnější mědi. Vnitřní vrstvy vedou I2C, sense a řízení mezi zemními plochami.
 
 | Pole | Hodnota |
 |---|---|
-| Dimensions | 140 × 80 mm |
+| Dimensions | 140 × 77 mm |
 | PCB Qty | 1 na každé SKU |
-| Layers | 6 |
+| Layers | 8 |
 | Material Type | FR4 TG155 |
 | PCB Thickness | 1.6 mm |
 | PCB Color / Silkscreen | Green / White |

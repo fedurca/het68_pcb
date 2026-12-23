@@ -16,7 +16,7 @@ Nové spoje nemají zkrat ani podkročenou mezeru. Překryté pady na silových 
 
 Satelit je 8 vrstev. Signálové sítě jsou spojené. Dva záznamy DRC jsou roh zemních zón na (1,2, 1,2). Prokov GND má prstenec ve výplni na všech šesti zemních vrstvách. Režim linky volí propojka 2×3 na zadní straně. RJ45 je svislý.
 
-Core má 8 vrstev, 0 zkratů a 0 otevřených párů. Silové desky jsou 6 vrstev, 0 otevřených párů. Silové stopy jsou na vnější mědi, I2C a sense na vnitřní signálové vrstvě mezi zemními plochami.
+Core, satelit i silové desky mají 8 vrstev, 0 zkratů a 0 otevřených párů. Silové stopy jsou na vnější mědi, I2C a sense na vnitřní signálové vrstvě mezi zemními plochami.
 
 ## Košík
 

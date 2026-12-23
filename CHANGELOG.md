@@ -2,7 +2,14 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
-Tento soubor drží řadu **4.x** až **7.4.3**. Starší tagy `v1.1.1` … `v3.0.0` zůstávají v gitu.
+Tento soubor drží řadu **4.x** až **7.5.0**. Starší tagy `v1.1.1` … `v3.0.0` zůstávají v gitu.
+
+## [7.5.0] — 2026-12-23
+
+### Changed
+
+- Silové desky NN, VN a VVN jsou 8 vrstev. Pod GND_L5 přibyly zemní plochy GND_L6 a GND_L7. Výška klesla z 80 mm na 77 mm, šířka zůstává 140 mm: držák 21700 sahá do 74,1 mm. Satelit je čtverec 50 × 50 mm místo 52 × 52 mm. Core zůstává 160 × 100 mm, měď sahá 0,7 mm od horní hrany.
+- Testovací plošky: silové desky mají plošku na každé síti, Core na 152 z 158, satelit na 27 z 38. DRC všech pěti desek je 0 zkratů, 0 mezer a 0 otevřených párů.
 
 ## [7.4.3] — 2026-11-28
 
