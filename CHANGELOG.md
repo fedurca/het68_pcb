@@ -2,7 +2,23 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
-Tento soubor drží řadu **4.x** až **7.5.0**. Starší tagy `v1.1.1` … `v3.0.0` zůstávají v gitu.
+Tento soubor drží řadu **4.x** až **7.6.0**. Starší tagy `v1.1.1` … `v3.0.0` zůstávají v gitu.
+
+## [7.6.0] — 2026-12-23
+
+### Added
+
+- Core má 157 testovacích plošek 1,0 mm, bez pasty, mimo kusovník a CPL. Ploška je na 154 z 158 sítí, včetně čtyř zemních. Popisek je název sítě, na zadní straně zrcadlený.
+- Plošku nemají `ADC_HARVEST`, `SPI0_CS`, `USB_DP` a `USB_DM`. Pin QFN-80 nemá volný únik, kam by se vešel prokov 0,30/0,15 mm a ploška. `USB_DP` a `USB_DM` na USB-C stejně nejsou vyvedené. `SPI0_SCK`, `SPI0_MOSI` a `SPI0_MISO` plošku na zadní straně mají; `SPI0_CS` ne.
+
+### Changed
+
+- Popis Core už netvrdí, že tři RJ45 satelitů sedí na dolní hraně. `J1`–`J3` jsou u horní hrany. `J4`–`J6` jsou na y = 104 mm, protože každý jack má natočení 0 a filtry leží pod ním až k y ≈ 134 mm. Montážní díry jsou na y = 137 mm. Sedmý RJ45 `J_PWR` je na (96, 112). Obrys zůstal 118 × 142 mm: šířka klesla ze 160 mm, výška vzrostla ze 100 mm, plocha je asi 16 756 mm² proti dřívějším 16 000 mm².
+- DRC Core je 0 chyb a 0 otevřených párů. ERC všech pěti schémat je 0 chyb. Náhledy Core: [`docs/img/v760/`](docs/img/v760/).
+
+### Known
+
+- Délky diferenciálních párů a hodin nejsou srovnané. DRC nechává varování potisku, visících stop a prokovů a měděných třísek.
 
 ## [7.5.0] — 2026-12-23
 

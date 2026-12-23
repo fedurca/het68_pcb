@@ -1,6 +1,6 @@
 # Otevřené body před výrobou
 
-Stav k tagu **v7.5.0** (23. prosince 2026). DRC všech pěti desek je 0 chyb a 0 otevřených párů. ERC schémat je 0 chyb. Gerber zipy v [`kicad/jlc/`](kicad/jlc/) jsou z téže mědi. Tohle jsou body, které před objednávkou pořád zůstávají.
+Stav k tagu **v7.6.0** (23. prosince 2026). DRC všech pěti desek je 0 chyb a 0 otevřených párů. ERC schémat je 0 chyb. Gerber zipy v [`kicad/jlc/`](kicad/jlc/) jsou z téže mědi. Tohle jsou body, které před objednávkou pořád zůstávají.
 
 ## Než se zadá zakázka
 
@@ -18,7 +18,9 @@ Délky LVDS párů, `WAKE_DSP`, `QSPI_SS` a dat LED na Core nejsou srovnané. Sp
 
 ## Testovatelnost
 
-Core nemá žádnou testovací plošku. Satelit má plošku na 27 z 38 sítí, silové desky na každé síti. Na Core se sonda po osazení k napájení, SWD a I2C bez plošky dostane jen na pady součástek.
+Core má plošku na 154 z 158 sítí. Bez plošky zůstávají `ADC_HARVEST`, `SPI0_CS`, `USB_DP` a `USB_DM`, protože u pinu QFN není místo na prokov a plošku. Satelit má plošku na 27 z 38 sítí, silové desky na každé síti. Napájení, SWD, UART a I2C na Core plošku mají.
+
+Šest RJ45 satelitů na Core je. Tři jsou u horní hrany. Tři spodní jsou na y = 104 mm, ne na dolní hraně: jack má natočení 0 a filtry CMC, TVS, pojistka a ferit leží pod ním. Kvůli té spodní řadě má deska výšku 142 mm. Šířka je 118 mm místo dřívějších 160 mm, plocha se nezmenšila.
 
 Fiducialy pro osazovací stroj na deskách nejsou. Satelit se osazuje z obou stran, takže tři fiducialy na každé straně pořád chybí.
 
@@ -28,4 +30,4 @@ Výroba by měla jezdit jen v diferenciálním režimu. Jednostranná 3,3 V a p�
 
 Data LED na satelitu jedou bez sériového odporu u `DIN` první diody. Odpor 22–33 Ω a zemní prokov vedle té stopy omezí vyzáření víc než další vrstva.
 
-Impedanci 100 Ω u JLC na první sérii neobjednávat. Na Core, kde LVDS běží přes zmenšenou desku 118 × 142 mm, má smysl až kontrola geometrie páru proti skutečné osmivrstvé skladbě JLC, a to až budou délky srovnané.
+Impedanci 100 Ω u JLC na první sérii neobjednávat. Na Core 118 × 142 mm má smysl kontrola geometrie páru proti skutečné osmivrstvé skladbě JLC, a to až budou délky srovnané.

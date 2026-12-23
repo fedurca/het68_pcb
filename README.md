@@ -4,7 +4,7 @@ Zadání a KiCad návrh PCB pro **het68** (akustická detekce dronů).
 
 Co ještě zbývá před zadáním do výroby, včetně testovatelnosti a odolnosti proti rušení: [problems.md](problems.md).
 
-Aktuální verze: **[v7.5.0](https://github.com/fedurca/het68_pcb/releases/tag/v7.5.0)** — viz [CHANGELOG.md](CHANGELOG.md). Kusovník sady: [kicad/BOM_KIT.csv](kicad/BOM_KIT.csv). Po deskách: [kicad/BOM_v4.csv](kicad/BOM_v4.csv).
+Aktuální verze: **[v7.6.0](https://github.com/fedurca/het68_pcb/releases/tag/v7.6.0)** — viz [CHANGELOG.md](CHANGELOG.md). Kusovník sady: [kicad/BOM_KIT.csv](kicad/BOM_KIT.csv). Po deskách: [kicad/BOM_v4.csv](kicad/BOM_v4.csv).
 
 Firmware a geometrie pole: [fedurca/het68](https://github.com/fedurca/het68). Zadání: [docs/ZADANI_PCB.md](docs/ZADANI_PCB.md). Projekty v KiCadu: [kicad/README.md](kicad/README.md). Propojení Core a silové desky: [docs/INTERCONNECT_v4.md](docs/INTERCONNECT_v4.md).
 
@@ -12,7 +12,7 @@ Firmware a geometrie pole: [fedurca/het68](https://github.com/fedurca/het68). Za
 
 v4 je sada **Core 8L + vyměnitelná silová deska + šest satelitů**. Na měď nepřijde 230 V, 22 kV ani 110 kV.
 
-**Core** (`kicad/het68-core`) je 118 × 142 mm. Nese nativní RP2350B, flash, PSRAM, USB-C, šest RJ45 s LVDS (tři na horní hraně, tři na dolní), piezo, env senzor, stavovou SK6812, tlačítka RESET / BOOT / USER a `J_MESH` na Heltec WiFi LoRa 32 V3 (868 MHz). Sedmý RJ45 `J_PWR` jde na silovou desku a veze jen `+5V_ALWAYS`, GND a I2C. Akcelerometr na desce není. MeshCore běží na Heltecu, takže uzel v síti žije, i když DSP spí. `WAKE_DSP` zapíná `+3V3_DIG`.
+**Core** (`kicad/het68-core`) je 118 × 142 mm. Nese nativní RP2350B, flash, PSRAM, USB-C, šest RJ45 s LVDS (tři na horní hraně, tři nad spodní řadou filtrů), piezo, env senzor, stavovou SK6812, tlačítka RESET / BOOT / USER a `J_MESH` na Heltec WiFi LoRa 32 V3 (868 MHz). Sedmý RJ45 `J_PWR` jde na silovou desku a veze jen `+5V_ALWAYS`, GND a I2C. Spodní jacky `J4`–`J6` mají stejné natočení jako horní, takže CMC, TVS, pojistka a ferit zůstávají pod konektorem a deska kvůli nim sahá až k 142 mm. Akcelerometr na desce není. MeshCore běží na Heltecu, takže uzel v síti žije, i když DSP spí. `WAKE_DSP` zapíná `+3V3_DIG`.
 
 **Silová deska** má tři SKU se stejným RJ45: NN (multiplex CT), VN (silnější GDT/TVS), VVN (harvest CT + Rogowski). Společný front-end je jen sekundár: GDT, TVS, LC, burden, crowbar, MPPT, článek 21700 (LiFePO4/LTO), 5 V a vždyživý `+3V3_RF` pro INA3221. Proud, harvest a související měření zůstávají na silové desce a čtou se po I2C. Analogové ADC piny Core kabelem neprocházejí.
 
@@ -20,27 +20,27 @@ v4 je sada **Core 8L + vyměnitelná silová deska + šest satelitů**. Na měď
 
 ## Prototyp
 
-Náhledy jsou z mědi v7.5.0.
+Náhledy jsou z mědi v7.6.0. U Core se změnily testovací plošky; ostatní desky zůstávají z v7.5.0.
 
-![Core, tři RJ45 nahoře a čtyři dole včetně napájení](docs/img/v750/core-3d.png)
+![Core, tři RJ45 nahoře, tři nad spodními filtry a J_PWR vpravo](docs/img/v760/core-3d.png)
 
-![Core z boku: zástrčka míří kolmo z desky](docs/img/v750/core-side.png)
+![Core z boku: zástrčka míří kolmo z desky](docs/img/v760/core-side.png)
 
-![Satelit, čtverec 50 mm: kruh LED kolem středu](docs/img/v750/sat-front-3d.png)
+![Satelit, čtverec 50 mm: kruh LED kolem středu](docs/img/v760/sat-front-3d.png)
 
-![Satelit zezadu: RJ45, mikrofon a propojky](docs/img/v750/sat-back-3d.png)
+![Satelit zezadu: RJ45, mikrofon a propojky](docs/img/v760/sat-back-3d.png)
 
-![Satelit z boku: konektor sedí u desky](docs/img/v750/sat-side.png)
+![Satelit z boku: konektor sedí u desky](docs/img/v760/sat-side.png)
 
-![Silová NN, jeden RJ45 k Core](docs/img/v750/pwr-nn-3d.png)
+![Silová NN, jeden RJ45 k Core](docs/img/v760/pwr-nn-3d.png)
 
-![Silová VN](docs/img/v750/pwr-vn-3d.png)
+![Silová VN](docs/img/v760/pwr-vn-3d.png)
 
-![Silová VVN](docs/img/v750/pwr-vvn-3d.png)
+![Silová VVN](docs/img/v760/pwr-vvn-3d.png)
 
-Měď: [Core](docs/img/v750/core-top.svg) · [Core zespodu](docs/img/v750/core-bottom.svg) · [satelit ven](docs/img/v750/sat-front.svg) · [satelit zadek](docs/img/v750/sat-back.svg) · [NN](docs/img/v750/pwr-nn-top.svg) · [VN](docs/img/v750/pwr-vn-top.svg) · [VVN](docs/img/v750/pwr-vvn-top.svg). Maska venkovní strany satelitu: [SVG](docs/img/v750/sat-front-mask.svg). Schémata: [Core](docs/img/v750/core-sch.pdf) · [satelit](docs/img/v750/sat-sch.pdf) · [NN](docs/img/v750/pwr-nn-sch.pdf) · [VN](docs/img/v750/pwr-vn-sch.pdf) · [VVN](docs/img/v750/pwr-vvn-sch.pdf). Gerbery a nastavení formuláře: [`kicad/jlc/`](kicad/jlc/) · [NASTAVENI.md](kicad/jlc/NASTAVENI.md).
+Měď: [Core](docs/img/v760/core-top.svg) · [Core zespodu](docs/img/v760/core-bottom.svg) · [satelit ven](docs/img/v760/sat-front.svg) · [satelit zadek](docs/img/v760/sat-back.svg) · [NN](docs/img/v760/pwr-nn-top.svg) · [VN](docs/img/v760/pwr-vn-top.svg) · [VVN](docs/img/v760/pwr-vvn-top.svg). Maska venkovní strany satelitu: [SVG](docs/img/v760/sat-front-mask.svg). Schémata: [Core](docs/img/v760/core-sch.pdf) · [satelit](docs/img/v760/sat-sch.pdf) · [NN](docs/img/v760/pwr-nn-sch.pdf) · [VN](docs/img/v760/pwr-vn-sch.pdf) · [VVN](docs/img/v760/pwr-vvn-sch.pdf). Gerbery a nastavení formuláře: [`kicad/jlc/`](kicad/jlc/) · [NASTAVENI.md](kicad/jlc/NASTAVENI.md).
 
-![Sestava v7.5.0](docs/img/v750/sestava.svg)
+![Sestava v7.6.0](docs/img/v760/sestava.svg)
 
 ## Vyrobitelnost
 
@@ -48,7 +48,7 @@ Na měď nejde 230 V / 22 kV / 110 kV. Gerbery z `kicad-cli` v `kicad/*/fab/` a 
 
 | Deska | Rozměr | ERC error | DRC | Objednat? |
 |---|---|---|---|---|
-| Core | 118 × 142 mm, 8L Faraday, ENIG | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; testovací plošky na Core nejsou |
+| Core | 118 × 142 mm, 8L Faraday, ENIG | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; testovací plošky na 154 z 158 sítí |
 | Satelit | 50 × 50 mm, 8L, ven jen LED | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; testovací plošky na 27 z 38 sítí |
 | Silová NN/VN/VVN | 140 × 77 mm, 8L, vnější měď 2 oz pokud kalkulace umí | 0 | 0 zkratů, 0 mezer, 0 otevřených párů | měď ano; každá síť má testovací plošku (NN/VN 34, VVN 35) |
 
