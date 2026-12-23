@@ -8,7 +8,7 @@ Na měď nepatří 230 V, 22 kV ani 110 kV.
 
 ## Core — `het68-core-gerber.zip`
 
-118 × 142 mm, 8 vrstev. Počet kusů: 1. Deska má 0 zkratů, 0 mezer a 0 otevřených párů. Osazení je zapnuté, jen horní strana.
+118 × 142 mm, 8 vrstev. Počet kusů: 1. Deska má 0 zkratů, 0 mezer a 0 otevřených párů. Osazení je zapnuté, jen horní strana. Testovací plošky jsou v gerberu, v CPL nejsou a stroj je neosazuje.
 
 | Pole | Hodnota |
 |---|---|

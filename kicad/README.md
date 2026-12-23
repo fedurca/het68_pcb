@@ -1,4 +1,4 @@
-# het68 — KiCad (v7.5.0)
+# het68 — KiCad (v7.6.0)
 
 Náhledy a kontext: [README](../README.md) repozitáře.
 
@@ -19,7 +19,7 @@ Generátor: `kicad/tools/gen_v4.py` (Python z KiCadu). 6L stackup: `kicad/tools/
 - RP2350B QFN-80, W25Q128 SOIC-8, APS6404L SOIC-8, USB-C, krystal 12 MHz + C0G 15 pF.
 - `+3V3_DIG` a `+1V8_AUDIO` hradluje `WAKE_DSP` (Heltec GPIO7). `+5V_ALWAYS` / `+3V3_RF` vždyživé.
 - `J_MESH` 1×8: GND, 5V, UART TX/RX (22 Ω + ESD), WAKE_DSP, DSP_AWAKE, RST NC, rezerva. Stamp DNP paralelně na pinech 1–6.
-- Šest svislých RJ45 satelitů, tři na horní hraně a tři na dolní, zástrčka kolmo z desky. Sedmý RJ45 `J_PWR` jde na silovou desku: 5 V, GND a I2C. Mapa [`docs/PINOUT_SAT_v4.csv`](../docs/PINOUT_SAT_v4.csv). CMC na SCK/WS/SD, 100 Ω u RX SD, ferit na 3V3.
+- Šest svislých RJ45 satelitů, tři u horní hrany a tři nad spodní řadou filtrů, zástrčka kolmo z desky. Sedmý RJ45 `J_PWR` jde na silovou desku: 5 V, GND a I2C. Mapa [`docs/PINOUT_SAT_v4.csv`](../docs/PINOUT_SAT_v4.csv). CMC na SCK/WS/SD, 100 Ω u RX SD, ferit na 3V3.
 - GPIO: [`docs/PINOUT.csv`](../docs/PINOUT.csv).
 - Interconnect: [`docs/INTERCONNECT_v4.md`](../docs/INTERCONNECT_v4.md).
 - L1 SMT+GND, L2 GND, L3 stripline, L4 souvislá `+3V3_DIG`, L5 GND, L6 pomalé+GND. Prokov 0,30/0,15 mm. Stitch po obvodu.
@@ -34,6 +34,6 @@ Deska je čtverec 50 × 50 mm, 8 vrstev. RJ45 stojí ze zadní strany, osa zást
 
 ## Výroba
 
-Gerbery z `kicad-cli pcb export gerbers` (ne `WriteDRCReport`). Core, satelit i silová deska jsou 8L ENIG. Testovací plošky jsou na satelitu a na silových deskách. Core je nemá.
+Gerbery z `kicad-cli pcb export gerbers` (ne `WriteDRCReport`). Core, satelit i silová deska jsou 8L ENIG. Testovací plošky jsou na všech pěti deskách. Core má plošku na 154 z 158 sítí; plošky se neosazují.
 
 v4.1.0: schémata elektricky uzavřená, BoM sady, 3D náhledy. Spoje 6L jsou v4.2.0.
